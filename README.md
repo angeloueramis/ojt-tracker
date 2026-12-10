@@ -67,7 +67,7 @@ project-root/
 ├── backend/ (manage.py, config/, app/)
 ├── static/ (css/, js/)
 ├── templates/
-├── docs/ (ERD.md, SRS.md, API_SPEC.md, TEAM_WORKPLAN.md)
+├── docs/ (ERD.md, SRS.md, API_SPEC.md)
 ├── .env.example  .gitignore  database_seed.sql  README.md
 ```
 
