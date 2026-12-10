@@ -1,4 +1,4 @@
-# OJT Tracker — Automated Internship & Capstone Tracking System (ICT 07, Option C)
+# OJT Tracker — Automated Internship & Capstone Tracking System
 
 Django 4.2 · Bootstrap 5 · Vanilla JS (Fetch) · Chart.js · SQLite / PostgreSQL / MySQL
 
