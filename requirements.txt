@@ -1,0 +1,4 @@
+Django>=4.2,<5.0
+python-dotenv>=1.0
+psycopg2-binary>=2.9   # only needed if DB_ENGINE=postgresql
+# mysqlclient>=2.2     # only needed if DB_ENGINE=mysql

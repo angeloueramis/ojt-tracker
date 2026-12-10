@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My OJT · OJT Tracker{% endblock %}
+{% block content %}
+{% if not placement %}
+  <div class="alert alert-warning">No OJT placement is linked to your account yet. Ask your advisor or admin to create one.</div>
+{% else %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-0">{{ placement.company.name }}</h1>
+    <p class="text-muted mb-0">Advisor: {{ placement.advisor.display_name }} &middot; {{ placement.start_date|date:"M d, Y" }} to {{ placement.end_date|date:"M d, Y" }}</p>
+  </div>
+  <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#reportsPanel" aria-controls="reportsPanel">Weekly reports</button>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-12 col-lg-5">
+    <div class="card punch-card h-100" id="punchCard">
+      <div class="card-body d-flex flex-column">
+        <div class="punch-status"><span class="punch-dot"></span><span id="punchLabel">Loading...</span></div>
+        <div class="punch-time" id="punchTime" aria-live="off">00:00:00</div>
+        <div class="mt-auto">
+          <button class="btn btn-punch btn-lg w-100" id="clockBtn" type="button" disabled>Clock in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-7">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+          <div>
+            <div class="hours-big"><span id="approvedHours">0</span> <span class="fs-6 text-muted">of <span id="requiredHours">{{ placement.required_hours }}</span> approved hours</span></div>
+            <div class="small text-muted"><span id="pendingHours">0</span> hours waiting for review</div>
+          </div>
+          <span class="chip" id="riskChip">&nbsp;</span>
+        </div>
+        <div class="progress mt-3" role="progressbar" aria-label="OJT completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+          <div class="progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="small text-muted mt-1" id="percentText">0% complete</div>
+        <div class="chart-box mt-3"><canvas id="weeklyChart" aria-label="Hours per week" role="img"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+    <span>Daily logs</span>
+    <div class="d-flex gap-2 flex-wrap">
+      <input type="search" id="logSearch" class="form-control form-control-sm" placeholder="Search tasks" aria-label="Search tasks" style="width:12rem">
+      <select id="logStatus" class="form-select form-select-sm" aria-label="Filter by status" style="width:9rem">
+        <option value="">All statuses</option><option value="pending">Pending</option>
+        <option value="approved">Approved</option><option value="rejected">Rejected</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Clock in</th><th>Out</th><th>Hours</th><th>Tasks</th><th>Status</th><th>Advisor remarks</th><th></th></tr></thead>
+      <tbody id="logBody"><tr class="empty-row"><td colspan="7">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Clock-out modal -->
+<div class="modal fade" id="clockOutModal" tabindex="-1" aria-labelledby="clockOutTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content needs-validation" id="clockOutForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="clockOutTitle">Clock out</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="tasksInput">What did you work on today?</label>
+        <textarea class="form-control" id="tasksInput" rows="4" minlength="5" maxlength="2000" required></textarea>
+        <div class="invalid-feedback">Describe your tasks (at least 5 characters).</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="clockOutSubmit">Clock out and submit</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="deleteTitle">Delete this log?</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">The log will be removed and its hours will no longer count.</div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Keep log</button>
+      <button type="button" class="btn btn-danger" id="confirmDelete">Delete log</button></div>
+  </div></div>
+</div>
+
+<!-- Reports offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="reportsPanel" aria-labelledby="reportsTitle">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="reportsTitle">Weekly reports</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body">
+    <form id="reportForm" class="needs-validation mb-4" novalidate>
+      <div class="mb-3"><label class="form-label" for="weekInput">Week number</label>
+        <input class="form-control" type="number" id="weekInput" min="1" max="52" required>
+        <div class="invalid-feedback">Enter a week from 1 to 52.</div></div>
+      <div class="mb-3"><label class="form-label" for="fileInput">PDF report (max 5 MB)</label>
+        <input class="form-control" type="file" id="fileInput" accept="application/pdf,.pdf" required>
+        <div class="invalid-feedback" id="fileFeedback">Choose a PDF file.</div></div>
+      <button class="btn btn-primary w-100" type="submit" id="uploadBtn">Upload report</button>
+    </form>
+    <h3 class="h6">Submitted</h3>
+    <ul class="list-group list-group-flush" id="reportList"></ul>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if placement %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/validation.js' %}"></script>
+<script src="{% static 'js/student.js' %}"></script>
+{% endif %}
+{% endblock %}

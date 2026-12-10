@@ -1,0 +1,15 @@
+# Python / Django
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+# Secrets & uploads
+.env
+backend/protected_media/
+# Misc
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log

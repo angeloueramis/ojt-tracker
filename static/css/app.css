@@ -1,0 +1,90 @@
+/* OJT Tracker - custom styling layered over Bootstrap 5.
+   Palette: pine (primary), amber (punch accent), mist (page), ink (text). */
+:root {
+  --ink: #16282b;
+  --pine: #1e5b4f;
+  --pine-dark: #15443b;
+  --amber: #e3a234;
+  --mist: #f4f7f6;
+  --line: #d6dfdc;
+  --danger: #b3412f;
+
+  --bs-body-font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--mist);
+  --bs-primary: var(--pine);
+  --bs-primary-rgb: 30, 91, 79;
+  --bs-link-color: var(--pine);
+  --bs-link-hover-color: var(--pine-dark);
+  --bs-border-color: var(--line);
+  --bs-border-radius: .5rem;
+}
+
+body { background: var(--mist); }
+h1, h2, h3, h4, h5 { letter-spacing: -.01em; font-weight: 650; }
+
+.skip-link { position: absolute; left: .5rem; top: .5rem; z-index: 2000; background: #fff; padding: .5rem .75rem; }
+
+/* navbar */
+.app-nav { background: var(--pine); }
+.app-nav .navbar-brand { color: #fff; font-weight: 700; letter-spacing: -.02em; }
+.app-nav .navbar-toggler { border-color: rgba(255,255,255,.5); }
+.app-nav .navbar-toggler-icon { filter: invert(1); }
+.nav-user { color: #fff; font-weight: 500; }
+.role-badge { background: var(--amber); color: var(--ink); font-weight: 600; }
+
+/* buttons */
+.btn-primary { --bs-btn-bg: var(--pine); --bs-btn-border-color: var(--pine);
+  --bs-btn-hover-bg: var(--pine-dark); --bs-btn-hover-border-color: var(--pine-dark);
+  --bs-btn-active-bg: var(--pine-dark); --bs-btn-active-border-color: var(--pine-dark);
+  --bs-btn-disabled-bg: var(--pine); --bs-btn-disabled-border-color: var(--pine); }
+.btn-punch { background: var(--amber); border-color: var(--amber); color: var(--ink); font-weight: 650; }
+.btn-punch:hover, .btn-punch:focus-visible { background: #cf8f22; border-color: #cf8f22; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* cards */
+.card { border: 1px solid var(--line); box-shadow: none; }
+.card-header { background: transparent; border-bottom: 1px solid var(--line); font-weight: 600; }
+
+/* the punch clock: the one memorable element */
+.punch-card { background: var(--ink); color: #fff; border: 0; }
+.punch-card .card-body { padding: 1.5rem; }
+.punch-status { font-size: .95rem; color: #b8c9c5; }
+.punch-time {
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: .35rem 0 1rem;
+}
+.punch-card.is-on .punch-time { color: var(--amber); }
+.punch-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: #6b7f7b; margin-right: .5rem; }
+.punch-card.is-on .punch-dot { background: var(--amber); }
+
+/* progress */
+.progress { height: .9rem; background: #e3eae7; }
+.progress-bar { background: var(--pine); }
+.hours-big { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* status chips */
+.chip { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.chip-pending  { background: #fbefd5; color: #7a5410; }
+.chip-approved { background: #dcefe8; color: #17503f; }
+.chip-rejected { background: #f6dfda; color: #8a2f20; }
+.chip-on_track { background: #dcefe8; color: #17503f; }
+.chip-at_risk  { background: #f6dfda; color: #8a2f20; }
+.chip-completed{ background: #dde6f4; color: #1f3d6e; }
+
+/* tables */
+.table { --bs-table-bg: transparent; }
+.table thead th { font-weight: 600; font-size: .85rem; color: #4b5f5c; border-bottom-width: 1px; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }               /* keeps the page free of horizontal scrollbars on mobile */
+.task-cell { max-width: 28ch; white-space: normal; word-break: break-word; }
+
+.chart-box { position: relative; height: 260px; }
+.empty-row td { text-align: center; color: #6a7c79; padding: 2rem 0; }
+
+/* Mobile-first tweaks: 375px */
+@media (max-width: 575.98px) {
+  main.container-xl { padding-left: .85rem; padding-right: .85rem; }
+  .hours-big { font-size: 1.6rem; }
+  .btn-stack-sm .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
