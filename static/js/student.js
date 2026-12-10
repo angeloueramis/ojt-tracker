@@ -1,6 +1,9 @@
 (function () {
   "use strict";
   var api = App.api, esc = App.esc, toast = App.toast;
+  Chart.defaults.font.family = '"Public Sans", system-ui, sans-serif';
+  Chart.defaults.color = "#55696a";
+  Chart.defaults.borderColor = "#e4efec";
   var MAX_BYTES = 5 * 1024 * 1024;
   var chart = null, timer = null, openSince = null, deleteId = null;
 
@@ -31,8 +34,8 @@
     var data = {
       labels: c.labels,
       datasets: [
-        { label: "Approved", data: c.approved, backgroundColor: "#1e5b4f" },
-        { label: "Pending", data: c.pending, backgroundColor: "#e3a234" }
+        { label: "Approved", data: c.approved, backgroundColor: "#6fb0a5", borderRadius: 4 },
+        { label: "Pending", data: c.pending, backgroundColor: "#f2c27b", borderRadius: 4 }
       ]
     };
     if (chart) { chart.data = data; chart.update(); return; }

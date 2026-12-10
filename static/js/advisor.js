@@ -1,6 +1,9 @@
 (function () {
   "use strict";
   var api = App.api, esc = App.esc, toast = App.toast;
+  Chart.defaults.font.family = '"Public Sans", system-ui, sans-serif';
+  Chart.defaults.color = "#55696a";
+  Chart.defaults.borderColor = "#e4efec";
   var $ = function (id) { return document.getElementById(id); };
   var reviewModal = new bootstrap.Modal($("reviewModal"));
   var gradeModal = new bootstrap.Modal($("gradeModal"));
@@ -31,9 +34,13 @@
   async function loadCharts() {
     var d = await api("/api/advisor/chart/");
     if (!d.ok) return;
-    var bar = { labels: d.labels, datasets: [{ label: "% complete", data: d.percent, backgroundColor: "#1e5b4f" }] };
+    var bar = { labels: d.labels, datasets: [{ label: "% complete", data: d.percent, backgroundColor: "#6fb0a5", borderRadius: 4 }] };
     var rc = d.risk_counts;
-    var dn = { labels: ["On track", "At risk", "Completed"], datasets: [{ data: [rc.on_track, rc.at_risk, rc.completed], backgroundColor: ["#1e5b4f", "#b3412f", "#5b7fb5"] }] };
+    var dn = { labels: ["On track", "At risk", "Completed"], datasets: [{
+      data: [rc.on_track, rc.at_risk, rc.completed],
+      backgroundColor: ["#7fb8ad", "#e59a8c", "#8fabd6"],
+      borderColor: "#ffffff", borderWidth: 3
+    }] };
     if (barChart) { barChart.data = bar; barChart.update(); donutChart.data = dn; donutChart.update(); return; }
     barChart = new Chart($("completionChart"), { type: "bar", data: bar, options: {
       indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
