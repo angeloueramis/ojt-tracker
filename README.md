@@ -71,8 +71,10 @@ project-root/
 ├── .env.example  .gitignore  database_seed.sql  README.md
 ```
 
-## 7. Team
-| Member | Part | Responsibility |
-|---|---|---|
-| _Partner A name_ | Part A | Backend, database, security |
-| _Partner B name_ | Part B | Frontend UI/UX, async JS, charts |
+## 7. Author
+| | |
+|---|---|
+| **Name** | Angelou Eramis |
+| **Course** | ICT 07: Web Design and Development |
+| **School** | University of Southern Mindanao |
+| **Role** | Full-stack developer (backend, frontend, security, documentation) |
